@@ -1,0 +1,111 @@
+/* Fundo do site com tema escuro e degradê */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e272e 0%, #0f1418 100%);
+    color: #f5f6fa; /* Texto claro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Evita barras de rolagem por causa da chuva */
+}
+
+/* O "Cartão" do formulário agora levemente transparente */
+.container {
+    background: rgba(44, 62, 80, 0.9); /* Azul escuro com transparência */
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+    backdrop-filter: blur(10px); /* Efeito de vidro embaçado */
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 10;
+}
+
+h1 { 
+    color: #3498db; 
+    text-align: center; 
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+p { text-align: center; color: #bdc3c7; font-size: 0.9rem; }
+
+form { display: flex; flex-direction: column; }
+
+label { margin-top: 15px; font-weight: bold; color: #ecf0f1; }
+
+input {
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #34495e;
+    border-radius: 8px;
+    background: #1e272e;
+    color: white;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px;
+    background: linear-gradient(to right, #2980b9, #3498db);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* Ajuste nas cores de resultado para o tema escuro */
+.resultado {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.perigo { 
+    background-color: rgba(198, 40, 40, 0.2); 
+    color: #ff7675; 
+    border: 1px solid #d63031; 
+}
+
+.seguro { 
+    background-color: rgba(46, 125, 50, 0.2); 
+    color: #55efc4; 
+    border: 1px solid #00b894; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10s); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- EFEITO DA CHUVA (Ajustado para brilhar no escuro) --- */
+.rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.drop {
+    position: absolute;
+    bottom: 100%;
+    width: 2px;
+    height: 25px; /* Aumentei um pouco o tamanho da gota */
+    background: linear-gradient(to bottom, rgba(255,255,255,0), #3498db);
+    animation: fall linear infinite;
+    opacity: 0.6; /* Deixei um pouco mais visível */
+}
+@keyframes fall { to { transform: translateY(110vh); } }
